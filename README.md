@@ -19,6 +19,7 @@ A rerun takes about a minute and needs no network access. New results are writte
 
 | Path | What it is |
 |---|---|
+| `LMP_All_In_One_Spyder.py` | Downloads the prices, weather and gas data and saves them as the input files in `data/site_inputs/` |
 | `LMP_Bitcoin_Controls_Spyder.py` | Estimation: interrupted time series of the mean basis, residual moments and tail frequencies, under five control specifications (primary: `hashprice_interaction`) |
 | `Export_Bitcoin_Results_For_Review.py` | Builds the review export of a finished run |
 | `run_replication.py` | Reruns the estimation from this repository |
@@ -27,7 +28,7 @@ A rerun takes about a minute and needs no network access. New results are writte
 | `data/bitcoin/` | The Coin Metrics BTC snapshot the run used (SHA-256 `06495ff8…46c3`, downloaded 2026-09-29) |
 | `outputs/20260929T030053973839Z/` | The run's results tables, coefficient covariances and run manifest |
 | `paper/` | The paper (PDF) and its LaTeX source and bibliography |
-| `legacy/` | Earlier scripts that downloaded the price, weather and fuel data (see below) |
+| `legacy/` | Earlier versions of the download and analysis code (see below) |
 
 ## Data sources
 
@@ -41,7 +42,11 @@ Gas prices are the Henry Hub daily spot price (EIA series DHHNGSP, via FRED). Bi
 
 ## How the inputs were built
 
-The files in `data/site_inputs/` are saved copies of the inputs as they were downloaded in September 2026. The script that saved them in this form is not included. `legacy/massena_end_to_end_nodal_volatility.py` (NYISO, NOAA, FRED and Coin Metrics) and `legacy/multi_iso_data_center_study.py` (ERCOT and PJM) contain the earlier download and parsing code. They show how each source was retrieved but are not needed to rerun the results, and rerunning them would download current data rather than these copies. The PJM download needs a GridStatus.io API key in the `GRIDSTATUS_API_KEY` environment variable. No keys are stored in this repository.
+`LMP_All_In_One_Spyder.py` built the files in `data/site_inputs/` on 2026-09-22. Run in its default `full` mode, it downloads each site's prices (NYISO public archives, ERCOT public annual workbooks, and PJM through GridStatus.io), NOAA weather and Henry Hub gas prices, then writes them in exactly this format. Each folder's `manifest.json` records the site settings; the script names its folders `<site>_<token>`, where the token is a hash of those settings (`massena_9afba28e…`, `rockdale_9c8ee541…`, `nautilus_7ed22ab2…`), and those tokens match the manifests here.
+
+Rerunning it is not needed to reproduce the results, and it would download current data rather than these copies; provider revisions after September 2026 could change some values. The PJM download needs a GridStatus.io API key in the `GRIDSTATUS_API_KEY` environment variable. The ERCOT download uses the `gridstatus` package, version 0.36.0. No keys are stored in this repository.
+
+`legacy/` holds the scripts this pipeline grew out of: `massena_end_to_end_nodal_volatility.py` (the original Massena study, including the Coin Metrics hashprice calculations), `multi_iso_data_center_study.py` (the first ERCOT and PJM extension), and `LMP_Analyze_Existing_Data.py` (the weather-and-gas analysis of these inputs that `LMP_Bitcoin_Controls_Spyder.py` extends with Bitcoin controls).
 
 ## Notes
 
