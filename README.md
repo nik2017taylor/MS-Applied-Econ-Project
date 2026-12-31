@@ -26,6 +26,7 @@ A rerun takes about a minute and needs no network access. New results are writte
 | `data/site_inputs/nautilus/pjm_candidate_routes.json` | The PJM pricing nodes used: `SUSQUEHA24 KV UNIT01` (ID 50654) and `SUSQUEHA24 KV UNIT02` (ID 50655), called `SUSQUEHANNA_PNODE_1` and `_2` in the results, with the PPL zone (ID 51299) as benchmark |
 | `data/bitcoin/` | The Coin Metrics BTC snapshot the run used (SHA-256 `06495ff8…46c3`, downloaded 2026-09-29) |
 | `outputs/20260929T030053973839Z/` | The run's results tables, coefficient covariances and run manifest |
+| `paper/` | The paper (PDF) and its LaTeX source and bibliography |
 | `legacy/` | Earlier scripts that downloaded the price, weather and fuel data (see below) |
 
 ## Data sources

@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+% Compile: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+% All estimates come from analysis run 20260929T030053973839Z; no regressions were rerun for this revision.
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,setspace}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,threeparttable}
+\usepackage{caption,float,placeins}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\onehalfspacing
+\setlength{\parindent}{0.3in}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\captionsetup{font=small,labelfont=bf}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% ---------------------------------------------------------------------------
+% FILL IN BEFORE SUBMISSION (red placeholders in the PDF).
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+\newcommand{\RepoLink}{\url{https://github.com/nik2017taylor/MS-Applied-Econ-Project}}
+\newcommand{\RepoCommit}{\texttt{f14bb90}}
+% ---------------------------------------------------------------------------
+
+\newcommand{\sig}{$^\dagger$}   % unadjusted p < 0.05
+\newcommand{\bsig}{$^\ddagger$} % block-bootstrap interval excludes zero change
+
+\title{\textbf{Beyond Average Prices:\\Data-Center Load Growth and\\Local Electricity-Price Risk}\\[4pt]
+\large Evidence from Three Large Cryptocurrency-Mining Loads}
+\author{Nikolaus Taylor\\\small Master's Research Paper}
+\date{December 2026}
+\hypersetup{pdftitle={Beyond Average Prices: Data-Center Load Growth and Local Electricity-Price Risk},pdfauthor={Nikolaus Taylor}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Electricity demand from data centers is growing fast, and with it concern that other customers will pay for the grid those facilities require. This paper argues that the benefits of data centers are large and that their grid costs, while real, run through identifiable channels (capacity prices, transmission, reliability, and local price risk) that rules can assign to the new load or reduce through its flexibility. It adds evidence on the least-studied channel, local price risk, from three cryptocurrency-mining facilities, an earlier generation of large computing loads, in NYISO, ERCOT, and PJM. Interrupted time-series models of seven local-minus-benchmark price differences (the basis), controlling for temperature, natural-gas prices, and mining revenue, find no change in the mean basis that survives multiple-testing adjustment. Basis risk changes instead, in a direction set by network position: the fitted residual second moment rises 333 percent in ERCOT's South load zone and falls 37 and 47 percent at two nodes beside the Susquehanna nuclear station (the latter surviving adjustment), where deep local discounts became shallower. Where a large load connects shapes its local price effects, which bears directly on siting and co-location policy.
+\end{abstract}
+
+\noindent\textbf{Keywords:} data centers; large loads; locational price basis; basis risk; cryptocurrency mining; capacity markets\\
+\textbf{JEL codes:} L94; Q41; C22
+\bigskip
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Data centers are the largest single source of projected growth in U.S. electricity demand \citep{NorrisEtAl2025}. They used about 176 TWh in 2023, roughly 4.4 percent of national consumption \citep{ShehabiEtAl2024}, and Lawrence Berkeley National Laboratory's latest update estimates that their share could reach 11.8 percent by 2030 \citep{SmithEtAl2026}. The International Energy Agency identifies AI services as a main driver of new, larger facilities whose geographic concentration puts pressure on local grids \citep{IEA2025}. Growth on this scale has turned data centers into a cost-allocation dispute. PJM's independent market monitor attributes \$29.4 billion of capacity charges over the last four auctions to data-center demand \citep{TheHill2026}, and PJM's December 2026 auction cleared at its price cap while falling 16,313 MW short of its reliability requirement \citep{PJM2026BRA}.
+
+This paper starts from the view that data centers are worth hosting. The jobs they bring pay well, in the Virginia localities with mature data-center markets their revenue reaches as much as 31 percent of total local revenue \citep{JLARC2024}, and the computing services they provide are becoming part of the economy's infrastructure. The policy question is therefore not whether to build them but who pays for the grid they require. Their costs reach other customers through four channels: capacity, transmission and interconnection, reliability, and local prices. Each can be assigned to the new load or reduced by its flexibility, the direction that recent rules in Texas, Ohio, and at FERC have taken. Of the four, local prices have the least direct evidence: the growing empirical literature on data centers measures their effect on price levels, not on local price risk (Section~\ref{sec:lit}).
+
+The empirical part of the paper supplies that evidence from an earlier generation of large computing loads. Most AI-era campuses have opened too recently to provide several years of post-opening prices, but large cryptocurrency mines bring hundreds of megawatts of computing demand to a single site and have documented start dates. The paper studies three, at Massena, New York (NYISO), Rockdale, Texas (ERCOT), and the Susquehanna nuclear station in Pennsylvania (PJM). Its outcome is the basis, the local price minus a benchmark price in the same market, which removes the market-wide movements in fuel costs and demand that dominate absolute prices. Interrupted time-series regressions on daily data, three years either side of each start, control for temperature, natural-gas prices, and lagged Bitcoin mining revenue per unit of hashing capacity (hashprice), and test for changes in the mean basis, its variation around the fitted mean, the direction of that variation, and the frequency of extreme hours.
+
+Three results stand out. None of the seven immediate mean-basis changes survives the false-discovery-rate adjustment. Basis risk changes instead, in a direction set by network position: the fitted geometric daily second moment of the residual basis rises by 333 percent in ERCOT and falls by 37 and 47 percent at the two Susquehanna nodes, with the ERCOT change and the larger Susquehanna change surviving adjustment. And the changes sit below the fitted mean. In ERCOT, below-mean variation accounts for 85 percent of the rise in the arithmetic residual moment; at Susquehanna it accounts for 96--97 percent of the decline, as the deep discounts of the local nodes relative to the PPL zone became shallower.
+
+The paper measures the local price channel in relative rather than absolute prices, and in the distribution of the basis rather than its mean alone, and relates the results to the rules now being written for large loads. Section~\ref{sec:lit} reviews the literature; Section~\ref{sec:inst} describes who bears the basis in each market; Section~\ref{sec:framework} gives the economic framework; Sections~\ref{sec:data} to \ref{sec:results} present the data, estimation, and results; Section~\ref{sec:implications} draws out the policy implications; and Section~\ref{sec:limits} states the limitations.
+
+% ===========================================================================
+\section{Literature Review}
+\label{sec:lit}
+
+\subsection{Data centers and electricity prices}
+
+Estimates of data-center electricity use have moved from efficiency to growth. \citet{MasanetEtAl2020} found that efficiency gains had held global data-center energy use nearly flat between 2010 and 2018 even as computing output rose several-fold. The U.S. estimates of \citet{ShehabiEtAl2024} and \citet{SmithEtAl2026} instead project consumption roughly doubling or tripling by 2028 and rising further by 2030.
+
+A fast-growing empirical literature asks what this demand does to prices, and its answers depend on the price measured and the market. Using a unit-level dispatch model of 23 interconnected U.S. markets, \citet{KayEtAl2026} estimate that data centers had raised wholesale prices by 6.9 percent nationally and 15.0 percent in northern Virginia by 2025. \citet{Zhang2026} applies a staggered difference-in-differences design \citep{SunAbraham2021} to counties in PJM and the Western Energy Imbalance Market and finds that a county's first AI data center raises its average day-ahead price by about \$5.27/MWh two years after entry in the PJM sample, with no significant effect in the western market. For retail prices, \citet{ScaleraEtAl2026} find that a single hyperscale facility raises utility-territory prices by about 4 percent, with larger increases for households and close to none where nonprofit utilities serve, while \citet{FeherEtAl2025}, using data through 2023, find no detectable local spillovers. \citet{MamkhezriEtAl2026} attribute part of the increase in Virginia's wholesale prices to transmission congestion and find it larger where generation sits farther from data-center sites. At the system level, \citet{WiserEtAl2025} find that load growth has tended to lower retail prices, consistent with fixed costs being spread over more sales, whereas \citet{MartinPeskoe2025} document special contracts through which utilities shift data-center costs to other ratepayers. These studies estimate effects on price levels; none examines how the distribution of local prices relative to the wider market changes, which is the question this paper takes up.
+
+\subsection{Locational prices and price risk}
+
+Locational marginal pricing makes each node's price reflect the marginal cost of serving load there, so prices diverge when transmission constraints bind \citep{BohnEtAl1984,Hogan1992}. Wholesale electricity prices are also unusually volatile, with spikes, mean reversion, and time-varying variance \citep{KnittelRoberts2005,HadsellEtAl2004}, so a change in a market's resources can alter price risk as well as the price level. The closest analogues to this paper come from wind power. In ERCOT, rising wind generation lowered spot prices but enlarged their variance \citep{WooEtAl2011a}, and wind in the West zone drove congestion and price differences between zones, which \citet{WooEtAl2011b} model separately for positive and negative differences, much as this paper separates below-mean from above-mean variation in the basis. In Germany, a GARCH model finds the same combination of a lower level and higher volatility \citep{Ketterer2014}. GARCH models describe how conditional variance evolves over time; the event-break design used here asks instead whether the level of basis variation shifted at a specific date. In the terms of \citet{Hirth2026}, who separates variability across delivery periods from volatility as forecasts update, the residual moments here measure variability, applied to the basis rather than the price.
+
+\subsection{Cryptocurrency mining and flexible computing loads}
+
+Cryptocurrency mining brought large computing loads into electricity markets before the current data-center build-out. \citet{BenettonEtAl2023} find that mining in upstate New York raised electricity costs for local households and small businesses. In Texas, mining loads fall when system-wide prices and load are high \citep{MenatiEtAl2023}, and ERCOT recorded repeated mining load-loss events \citep{NERC2025Large}. Work on data-center flexibility likewise treats locational price differences and network constraints as the channel through which computing loads interact with the grid \citep{ZhangZavala2021,ZhangZavala2023,NorrisEtAl2025}. This paper uses mining facilities with documented start dates to measure that local channel directly.
+
+% ===========================================================================
+\section{Institutional Background}
+\label{sec:inst}
+
+All three markets compute prices bus by bus but settle generators and loads at different points, so who bears the basis differs by case.
+
+\paragraph{NYISO.} Generators are settled at their own bus prices; loads are billed at one of eleven zonal prices, each a load-weighted average of the zone's load-bus prices \citep{NYISOTariff}. The Massena comparisons are therefore prices at supply points relative to what northern New York load pays. St~Lawrence is the New York Power Authority's St.~Lawrence--FDR hydroelectric project, whose low-cost power supports Alcoa's Massena operations \citep{NYPAStLawrence}. Cedars is the proxy bus at which imports over the 120-kV tie from Hydro-Qu\'{e}bec's Les C\`{e}dres substation to National Grid's Dennison substation are settled \citep{HQCedars,NYISOTariff}. The basis at these points falls on suppliers, not on load.
+
+\paragraph{ERCOT.} Consumption is settled at an energy-weighted average of the prices at a load zone's buses, the hub price is a simple average over a fixed set of hub buses, and trades can settle at either \citep{ERCOT2026Settlement}. With Rockdale in the South zone (Section~\ref{sec:data}), \path{LZ_SOUTH} minus \path{HB_SOUTH} is what South-zone load pays relative to the hub price at which it may hedge. Only here is the basis a cost to loads like the facility itself.
+
+\paragraph{PJM.} Generators are paid their own bus price \citep{PJM2002LMP}, while 96.5 percent of the PPL zone's load energy was priced at zonal aggregates in PJM's June 2023 sample \citep{PJMZonalLoad}. The two nodes named for the Susquehanna nuclear station therefore compare prices at the station with what PPL load pays. Nautilus, drawing power behind the station's meter \citep{TeraWulf2024}, buys at neither price; the basis falls on output the station sells into the grid.
+
+% ===========================================================================
+\section{Economic Framework}
+\label{sec:framework}
+
+\subsection{Outcomes and hypotheses}
+
+For price point $i$ and hour $h$, the basis is
+\begin{equation}
+B_{ih}=P_{ih}-P_{b(i)h},
+\label{eq:basis}
+\end{equation}
+where $b(i)$ is a benchmark in the same market: the NORTH zone in NYISO, the South hub in ERCOT, and the PPL zone in PJM. A negative basis is a local discount, and a rise toward zero is a narrowing of that discount. Subtracting the benchmark removes movements common to both prices, such as fuel costs and system-wide demand, so the basis measures relative spatial pricing.
+
+In markets with locational pricing, each price combines energy, congestion, and loss components. Without congestion, prices differ little across locations; when a transmission constraint binds, the lowest-cost generation cannot serve every location, and a costlier unit sets the price inside the constrained area \citep[pp.~64--65]{FERC2020Primer}. The same mechanism works in reverse where generation cannot get out: when transmission could not carry West Texas wind output to demand centers, prices at ERCOT's West Hub fell and at times turned negative \citep{EIA2014CREZ}. A large new load can therefore move the basis either way. At an import-constrained location it adds demand and raises the local price; beside generation whose output is partly trapped, it absorbs local supply and narrows the discount. Its arrival may also coincide with changes in local supply, dispatch, operating flexibility, or supporting infrastructure. The hypotheses are therefore two-sided, and no common sign is imposed across the three settings.
+
+\subsection{Mining incentives and distributional risk}
+
+Network mining revenue per unit of hashing capacity, or hashprice, is an external measure of mining-market conditions: it determines which machines are worth running at a given power price. The primary specification uses lagged log hashprice rather than the Bitcoin price alone because hashprice combines every component of mining revenue: block issuance, transaction fees, the Bitcoin price, and network hashrate. Its interaction with the post indicator lets the relationship between mining conditions and the basis change once the facility is operating. The primary specification follows this earlier mining-economics formulation, as designated in the analysis code, rather than whichever specification gives the smallest $p$ value.
+
+Constraints bind in some hours and not others, so the average basis can change little while the frequency or severity of unusual hours changes. The analysis therefore looks beyond the mean, at squared departures of the basis from its fitted hourly value. Below-mean departures are hours when the local price fell further below the benchmark than predicted; above-mean departures are hours when it rose further above. These are deviations from the fitted basis, not negative electricity prices or facility profits.
+
+% ===========================================================================
+\section{Setting and Data}
+\label{sec:data}
+
+\subsection{Facilities and event dates}
+
+Table~\ref{tab:cases} summarizes the three cases. Coinmint announced on June 5, 2018, that it had commenced operations at the former Alcoa East smelter near Massena, a 1,300-acre site with 435 MW of capacity \citep{Coinmint2018}. Northern Data, then Whinstone's parent, reported on June 10, 2020, that initial commissioning at Rockdale was complete and that the data center had started up in the second quarter of 2020 \citep{NorthernData2020}. On May 26, 2021, Riot completed its acquisition of Whinstone \citep{Riot2021}; Riot reports that the Rockdale facility lies in ERCOT's Load Zone South \citep{Riot2023}. TeraWulf began mining at Nautilus in February 2023, drawing power behind the meter from the Susquehanna station, and completed its 50 MW phase-one deployment in April 2023 \citep{TeraWulf2023,TeraWulf2024}.
+
+The event dates used in estimation are May 1, 2018, May 1, 2020, and February 1, 2023, and each window runs three years on either side. The Rockdale acquisition date and the month Nautilus reached full deployment serve as alternative event dates. All estimates come from analysis run \texttt{20260929T030053973839Z}; Appendix~\ref{app:repl} gives the repository.
+
+\begin{table}[htbp]
+\centering
+\caption{Facilities, event dates, and price comparisons}
+\label{tab:cases}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Market and facility & Documented start & Event date (alternative) & Window & Local price(s) minus benchmark \\
+\midrule
+NYISO: Massena, NY (Coinmint) & Commencement of operations announced June 5, 2018 & May 1, 2018 & May 2015 -- Apr 2021 & Four generator/resource nodes, \path{SITHE___MASSENA}, \path{ALCOA___DSASP}, \path{HQ_GEN_CEDARS}, \texttt{ST LAWRENCE\_\_\_\_}, minus the NORTH zone \\
+\addlinespace
+ERCOT: Rockdale, TX (Whinstone; Riot from May 2021) & Initial commissioning completed, Q2 2020 & May 1, 2020 (May 26, 2021) & May 2017 -- Apr 2023 & \path{LZ_SOUTH}, the load zone containing Rockdale, minus \path{HB_SOUTH} \\
+\addlinespace
+PJM: Susquehanna, PA (Nautilus; TeraWulf--Talen) & Mining began Feb 2023; 50 MW by Apr 2023 & Feb.\ 1, 2023 (Apr.\ 1, 2023) & Feb 2020 -- Jan 2026 & Two Susquehanna-area pricing nodes, \texttt{SUSQUEHA24~KV~UNIT01} and \texttt{UNIT02} (IDs 50654, 50655), each minus the PPL zone \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}\begin{minipage}{\textwidth}\footnotesize
+Sources: \citet{Coinmint2018}, \citet{NorthernData2020}, \citet{Riot2021,Riot2023}, \citet{TeraWulf2023,TeraWulf2024}. Windows exclude the end date. PJM node names and IDs are PJM's. Later tables label the comparisons SITHE, ALCOA, Cedars, St~Lawrence, ERCOT, PJM-1, and PJM-2.
+\end{minipage}
+\end{table}
+
+\subsection{Prices}
+
+NYISO prices are real-time integrated hourly location-based marginal prices from the operator's public monthly archives, for the NORTH zone and four generator and resource points near Massena \citep{NYISOData2026}; a fifth Massena label whose prices exactly duplicate another series is dropped. ERCOT prices are real-time settlement-point prices for load zones and hubs, with each hourly price the mean of four 15-minute intervals \citep{ERCOTData2026}. PJM prices are real-time hourly total locational marginal prices, retrieved through GridStatus.io \citep{PJMData2026,GridStatusPJM2026}. All prices are in nominal dollars per MWh and include energy, congestion, and loss components. Prices are matched in UTC, calendar variables use local time, missing prices are not interpolated, and negative prices and spikes are kept. The hourly basis is Equation~\ref{eq:basis}.
+
+\subsection{Controls and sample}
+
+Temperature is the hourly median of quality-screened observations from NOAA's Integrated Surface Database \citep{NOAAISD2026} at Massena International Airport, Cameron Municipal Airport (with Caldwell Municipal Airport filling its missing hours), and Wilkes-Barre/Scranton International Airport. Daily regressions use daily means of hourly temperature and of hourly squared temperature. The gas price is the Henry Hub daily spot price \citep{EIAGas2026}, carried forward at most seven days over non-trading days.
+
+Hashprice is computed from Coin Metrics daily data \citep{CoinMetricsData2026} as
+\begin{equation}
+H_s=\frac{I_s+F_sP_s}{R_s/1000},
+\label{eq:hashprice}
+\end{equation}
+where $I_s$ is issuance revenue in dollars, $F_s$ transaction fees in bitcoin, $P_s$ the BTC/USD price, and $R_s$ network hashrate in TH/s, so that $H_s$ is in dollars per PH/s-day. Local date $d$ receives the value for UTC date $d-1$. The regressor is $Z_{id}=\log H_{d-1}-\log H_{t_i^*-1}$, centered at the day before event date $t_i^*$, when hashprice was \$587.90 (Massena), \$145.11 (Rockdale), and \$75.86 (Nautilus) per PH/s-day. An alternative specification uses log BTC/USD in the same way.
+
+A usable day has at least 90 percent of its expected hours with complete price and control data. The estimation samples contain 2,182 days for each Massena comparison, 2,184 for ERCOT, and 2,003 for each PJM node.
+
+% ===========================================================================
+\section{Empirical Strategy}
+\label{sec:methods}
+
+\subsection{Mean basis}
+For each comparison, the daily mean basis is modeled as
+\begin{equation}
+\begin{split}
+\overline B_d={}&\alpha+\beta D_d+\rho\tau_d+\kappa D_d\tau_d+\phi_{m(d)}+\nu_{w(d)}\\
+&+\gamma_1\overline T_d+\gamma_2\overline{T^2}_d+\gamma_3G_d+\lambda Z_d+\theta D_dZ_d+u_d,
+\end{split}
+\label{eq:mean}
+\end{equation}
+where $D_d$ indicates days on or after the event, $\tau_d$ is time in years from the event, $\phi_{m(d)}$ and $\nu_{w(d)}$ are month and weekday effects, $G_d$ is the gas price, and $Z_d$ is centered log hashprice. The coefficient $\beta$ is the immediate change in the mean basis at the event-date hashprice, $\kappa$ the change in the time trend, and $\theta$ the change in the hashprice slope. Every outcome below is fitted with the right-hand side of Equation~\ref{eq:mean} and has its own coefficients; a subscript names the outcome where needed, as in $\beta_M$ for the residual second moment.
+
+\subsection{Residual variation and its direction}
+An hourly regression of $B_h$ on the post indicator, the trend and its interaction, hour-of-day, weekday, and month effects, and the same controls gives fitted values $\widehat B_h$ and residuals $e_h=B_h-\widehat B_h$. For each day with $n_d$ usable hours,
+\begin{equation}
+M_d=\frac{1}{n_d}\sum_{h\in d}e_h^2,\qquad
+M_d^+=\frac{1}{n_d}\sum_{h\in d}\max(e_h,0)^2,\qquad
+M_d^-=\frac{1}{n_d}\sum_{h\in d}\min(e_h,0)^2,
+\label{eq:moments}
+\end{equation}
+so that $M_d=M_d^++M_d^-$. The below-mean moment $M^-$ collects squared variation in hours when the basis was below its fitted value; $M^+$ collects the hours above it. Two summaries are reported, both as percentage changes. The first replaces the dependent variable in Equation~\ref{eq:mean} with $\log(M_d+10^{-8})$ and reports $100[\exp(\widehat\beta_M)-1]$, the immediate change in the fitted geometric daily second moment, called the fitted moment below. The second is the change between the pre-event and post-event averages of the arithmetic daily moments $M$, $M^-$, and $M^+$, with 95 percent intervals from 499 seven-day moving-block bootstrap draws within each regime.
+
+\subsection{Tail frequencies}
+Lower and upper thresholds are fixed at the 1st and 99th percentiles of the pre-event hourly basis. The daily shares of hours beyond each threshold are regressed on the right-hand side of Equation~\ref{eq:mean}, so the post coefficients are changes in percentage points.
+
+\subsection{Inference and specifications}
+Standard errors use a Bartlett heteroskedasticity- and autocorrelation-consistent estimator with a 30-day bandwidth \citep{NeweyWest1987}. The immediate breaks in six outcomes (mean, $\log M$, $\log M^+$, $\log M^-$, lower tail, upper tail) across seven comparisons form a family of 42 tests, adjusted with the Benjamini--Hochberg procedure \citep{BenjaminiHochberg1995}. The adjusted value is $q_{42}$, and a result is called significant when $q_{42}<0.05$. A wider family of 210 tests spanning all specifications gives the same classification for the mean and total-moment results.
+
+The primary specification is Equation~\ref{eq:mean} with the hashprice terms (Section~\ref{sec:framework}). Three comparison specifications use weather alone; weather and gas; and weather, gas, and log BTC/USD with its post interaction. All four use the same sample.
+
+% ===========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Mean basis}
+
+Table~\ref{tab:mean} reports the raw period averages and the adjusted immediate changes. At the two Susquehanna nodes the local discount relative to PPL narrowed by \$2.10--2.25/MWh between the two periods, from about \$4.5--4.9 to \$2.2--2.8. ERCOT's raw basis fell by \$1.20, and the Massena bases moved by less than \$0.50.
+
+After controls, six of the seven immediate changes are positive, but none survives adjustment. PJM-2's estimate of \$3.41/MWh is the only one whose marginal interval excludes zero ($q_{42}=0.11$). ERCOT's \$4.45 is imprecise, with an interval from $-\$2.0$ to $\$10.9$/MWh. Its sign differs from the raw change because the regression compares the fitted basis immediately before and after the event date net of trends, seasonality, and controls, whereas the raw change compares three-year averages.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean basis: raw period averages and adjusted immediate changes (\$/MWh)}
+\label{tab:mean}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & Pre-event & \multicolumn{2}{c}{Raw change} & \multicolumn{2}{c}{Adjusted immediate change} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Comparison & mean & Post $-$ pre & 95\% CI & $\widehat\beta$ [95\% CI] & $q_{42}$ \\
+\midrule
+SITHE       & $-0.27$ & $0.49$  & [0.23, 0.79]       & $0.94$ [$-0.08$, 1.97]   & 0.141 \\
+ALCOA       & $-0.14$ & $-0.09$ & [$-0.17$, $-0.01$] & $-0.08$ [$-0.31$, 0.16]  & 0.638 \\
+Cedars      & $-0.36$ & $0.42$  & [0.11, 0.77]       & $0.97$ [$-0.09$, 2.03]   & 0.141 \\
+St Lawrence & $-0.33$ & $-0.03$ & [$-0.14$, 0.06]    & $0.10$ [$-0.15$, 0.35]   & 0.538 \\
+ERCOT       & $2.73$  & $-1.20$ & [$-2.93$, 0.71]    & $4.45$ [$-1.99$, 10.89]  & 0.273 \\
+PJM-1       & $-4.92$ & $2.10$  & [1.13, 3.33]       & $2.66$ [$-0.21$, 5.53]   & 0.141 \\
+PJM-2       & $-4.49$ & $2.25$  & [1.20, 3.47]       & $3.41$ [0.19, 6.64]      & 0.107 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Raw columns use all paired hours; their intervals are from 499 seven-day block-bootstrap draws. $\widehat\beta$ is from Equation~\ref{eq:mean}, primary specification, at the event-date hashprice.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Basis risk}
+
+The clearest changes are in the variation of the basis rather than its level (Table~\ref{tab:moments}). In ERCOT the fitted moment rises by 333 percent at the event date (95 percent interval 181 to 568; $q_{42}<0.001$). At the Susquehanna nodes it falls by 37 and 47 percent; the PJM-2 decline survives adjustment ($q_{42}=0.012$) and the PJM-1 decline does not ($q_{42}=0.075$). None of the Massena changes is distinguishable from zero.
+
+The arithmetic averages agree for PJM and are weaker for ERCOT. At both Susquehanna nodes the average daily moment fell by about 83 percent, from 317 and 323 to 55 and 56 (\$/MWh)$^2$, with intervals that exclude zero change. In ERCOT the average rose 86 percent, from 732 to 1,363 (\$/MWh)$^2$, but its interval, from $-41$ to $+351$ percent, includes zero. Part of the gap between the two ERCOT measures comes from what happens after the break: the slope of the ERCOT log moment falls by 0.62 per year after the event relative to its pre-event slope, and in the post-period a 1 percent higher lagged hashprice goes with a 0.61 percent smaller fitted moment (interval $-0.90$ to $-0.31$).
+
+The direction of the change is the same in both markets. In ERCOT the below-mean moment rose about 24-fold, from 23 to 559 (\$/MWh)$^2$, with an interval that excludes zero change, and accounts for 85 percent of the increase in the total; its share of the total rose from 3 to 41 percent, while the above-mean moment barely moved (up 13.5 percent). A load that raised prices near its own bus would add variation above the fitted mean (Section~\ref{sec:framework}). The ERCOT change is concentrated in the opposite hours, when the South load-zone price fell further below the South hub than the model predicts.
+
+At Susquehanna the below-mean moment fell by about 85 percent at both nodes and accounts for 96 and 97 percent of the total decline. The raw distributions show the same thing: the 1st percentile of the hourly basis rose from $-\$81.45$ to $-\$36.25$/MWh at PJM-1 and from $-\$78.43$ to $-\$35.62$ at PJM-2. Deep discounts at nodes beside a large station, relative to the surrounding zone, are the pattern expected when the station's output cannot all leave the area (Section~\ref{sec:framework}); consumption at the station itself is one way that export constraint loosens.
+
+Massena's arithmetic changes point in different directions across nodes. Above-mean variation roughly quadrupled at SITHE and Cedars, below-mean variation rose fourteen-fold at ALCOA, and no total ratio is distinguishable from one.
+
+\begin{table}[htbp]
+\centering
+\caption{Residual basis variation: immediate break and period change by direction (percent)}
+\label{tab:moments}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Fitted moment at event} & \multicolumn{3}{c}{Arithmetic average, post vs.\ pre} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Comparison & Change [95\% CI] & $q_{42}$ & Total $M$ & Below mean $M^-$ & Above mean $M^+$ \\
+\midrule
+SITHE       & 6.4 [$-53.8$, 145.4]       & 0.906    & $-34.2$ & $-80.2$ & 296.8\bsig \\
+ALCOA       & 1.3 [$-50.8$, 108.9]       & 0.971    & 265.8 & 1,309.3\bsig & $-59.5$ \\
+Cedars      & 47.7 [$-39.6$, 261.4]      & 0.532    & 2.7 & $-40.5$ & 263.5\bsig \\
+St Lawrence & 81.0 [$-15.7$, 289.0]      & 0.224    & 104.5 & 161.7 & $-37.3$ \\
+ERCOT       & 333.2 [181.0, 567.9]       & $<0.001$ & 86.1 & 2,293.9\bsig & 13.5 \\
+PJM-1       & $-36.7$ [$-57.2$, $-6.5$]  & 0.075    & $-82.6$\bsig & $-85.5$\bsig & $-47.0$\bsig \\
+PJM-2       & $-47.0$ [$-65.2$, $-19.1$] & 0.012    & $-82.5$\bsig & $-85.3$\bsig & $-41.2$\bsig \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item The fitted moment change is $100[\exp(\widehat\beta_M)-1]$ from the regression of $\log(M_d+10^{-8})$ on the right-hand side of Equation~\ref{eq:mean}, primary specification. Arithmetic changes compare post- and pre-event averages of the daily moments in Equation~\ref{eq:moments}. \bsig~95 percent block-bootstrap interval excludes zero change.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Extreme basis hours}
+
+Because the thresholds are fixed at the pre-event 1st and 99th percentiles, each tail has a pre-event frequency of about 1 percent. Table~\ref{tab:tails} shows that all seven upper-tail changes are positive, from 1.3 to 6.1 percentage points, and six of the seven lower-tail changes are negative. Only the St~Lawrence upper-tail increase, 6.1 points (interval 2.9 to 9.4; $q_{42}=0.001$), survives adjustment, a several-fold rise in the frequency of hours above the pre-event 99th percentile. At the Susquehanna nodes, part of the upper-tail increase follows from the narrower discount: with the threshold fixed, a higher basis level alone produces more exceedances, and the raw 99th percentile rose from \$2.71 to \$6.63/MWh at PJM-1 and from \$3.19 to \$7.00 at PJM-2.
+
+\begin{table}[htbp]
+\centering
+\caption{Changes in the frequency of extreme basis hours (percentage points)}
+\label{tab:tails}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Below pre-event 1st percentile} & \multicolumn{2}{c}{Above pre-event 99th percentile} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Comparison & Change [95\% CI] & $q_{42}$ & Change [95\% CI] & $q_{42}$ \\
+\midrule
+SITHE       & $-1.69$ [$-3.42$, 0.04] & 0.141 & 1.34 [$-0.48$, 3.17] & 0.250 \\
+ALCOA       & $-0.39$ [$-2.00$, 1.23] & 0.707 & 1.47 [$-0.64$, 3.59] & 0.273 \\
+Cedars      & 0.51 [$-1.47$, 2.49]    & 0.700 & 1.60 [$-0.15$, 3.36] & 0.141 \\
+St Lawrence & $-0.33$ [$-1.94$, 1.27] & 0.735 & 6.14 [2.91, 9.38]    & 0.001 \\
+ERCOT       & $-0.45$ [$-1.97$, 1.07] & 0.657 & 1.82 [0.23, 3.40]    & 0.080 \\
+PJM-1       & $-0.16$ [$-1.21$, 0.90] & 0.812 & 2.32 [$-0.13$, 4.76] & 0.141 \\
+PJM-2       & $-0.63$ [$-1.79$, 0.52] & 0.396 & 2.62 [0.27, 4.97]    & 0.087 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Linear-probability regressions of the daily share of hours beyond each threshold on Equation~\ref{eq:mean}, primary specification. Thresholds are percentiles of the paired pre-event hourly basis.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Controls and robustness}
+
+Table~\ref{tab:specs} shows how the immediate estimates move across control sets. Gas is the control that matters for the PJM mean: adding Henry Hub cuts the weather-only estimates of \$6.79 and \$6.24/MWh to \$2.95 and \$3.65, and the Bitcoin terms change them little after that. The ERCOT and PJM moment breaks keep their sign in every specification but vary in size. The ERCOT increase ranges from 219 to 746 percent, and the PJM declines shrink from about 78 percent with weather alone to 37 and 47 percent in the primary model; the PJM-1 decline is significant in all three comparison specifications but not in the primary one. Two of the four Massena moment estimates change sign when Bitcoin terms are added.
+
+\begin{table}[htbp]
+\centering
+\caption{Immediate changes across control specifications}
+\label{tab:specs}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & Weather & Weather + gas & + BTC price & + Hashprice (primary) \\
+\midrule
+\multicolumn{5}{l}{\emph{A. Mean basis, $\widehat\beta$ (\$/MWh)}}\\
+SITHE       & 0.57  & 0.57  & 1.05  & 0.94 \\
+ALCOA       & $-0.04$ & $-0.05$ & $-0.19$ & $-0.08$ \\
+Cedars      & 0.50  & 0.49  & 1.06  & 0.97 \\
+St Lawrence & 0.10  & 0.09  & $-0.01$ & 0.10 \\
+ERCOT       & 4.63  & 4.17  & 5.82  & 4.45 \\
+PJM-1       & 6.79\sig & 2.95 & 2.73 & 2.66 \\
+PJM-2       & 6.24\sig & 3.65\sig & 3.54\sig & 3.41\sig \\
+\addlinespace
+\multicolumn{5}{l}{\emph{B. Fitted moment, change (\%)}}\\
+SITHE       & $-17.3$ & $-15.1$ & 56.5  & 6.4 \\
+ALCOA       & $-10.7$ & $-11.2$ & 29.8  & 1.3 \\
+Cedars      & 16.3  & 19.9  & 138.2 & 47.7 \\
+St Lawrence & 43.2  & 37.2  & 149.5 & 81.0 \\
+ERCOT       & 219.3$^*$ & 265.8$^*$ & 745.6$^*$ & 333.2$^*$ \\
+PJM-1       & $-78.8^*$ & $-51.6^*$ & $-42.7^*$ & $-36.7$ \\
+PJM-2       & $-77.0^*$ & $-58.5^*$ & $-55.5^*$ & $-47.0^*$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item All four specifications use the same sample. The BTC-price and hashprice terms enter as alternatives, each with its post interaction. \sig~unadjusted $p<0.05$. $^*$~$q_{42}<0.05$ within the specification.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:robust} collects the mean-basis robustness checks. PJM-2 is the most stable: its estimate stays positive and nominally significant at the full-deployment date (\$2.71/MWh) and after winsorizing at the pre-event 0.5th and 99.5th percentiles (\$2.91). One-year windows give large, imprecise estimates that reverse sign in PJM. In a placebo that places a pseudo-event one year earlier using pre-event data only, ALCOA and St~Lawrence show nominally significant breaks of \$0.38 and \$0.41/MWh, larger than their estimated changes at the actual event. In an event-time version of the ERCOT model with quarterly bins, the bins seven and six quarters before the event differ from the last pre-event quarter by about \$4.2 and \$4.4/MWh ($p\approx0.02$), so the ERCOT basis was already moving well before Rockdale started.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean-basis robustness: immediate change $\widehat\beta$ (\$/MWh)}
+\label{tab:robust}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Comparison & Baseline & 1-year window & 2-year window & Alternative date & Winsorized & Placebo \\
+\midrule
+SITHE       & 0.94 & $-5.19$ & 2.06 & --- & 0.48 & $-1.95$ \\
+ALCOA       & $-0.08$ & 3.45 & $-0.25$ & --- & $-0.07$ & 0.38\sig \\
+Cedars      & 0.97 & $-3.38$ & 1.97 & --- & 0.43 & $-1.69$ \\
+St Lawrence & 0.10 & 0.71 & $-0.24$ & --- & 0.09 & 0.41\sig \\
+ERCOT       & 4.45 & 69.39 & 3.45 & 2.33 & 4.00\sig & 6.34 \\
+PJM-1       & 2.66 & $-19.91$ & 2.26 & 1.93 & 2.39 & 4.53 \\
+PJM-2       & 3.41\sig & $-17.23$ & 3.64 & 2.71\sig & 2.91\sig & 2.40 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Primary specification. Baseline uses three-year windows. Alternative dates are May 26, 2021 (ERCOT) and April 1, 2023 (PJM). Winsorizing uses the pre-event 0.5th and 99.5th percentiles of the daily basis. Placebo places a pseudo-event one year before the event, using pre-event data only. \sig~unadjusted $p<0.05$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\FloatBarrier
+% ===========================================================================
+\section{Implications for Data-Center Policy}
+\label{sec:implications}
+
+The mining evidence bears on data-center policy in three ways.
+
+\paragraph{Average local prices are not where the cost-allocation problem lies.} None of the seven immediate mean-basis changes survives adjustment, and the largest point estimates are a few dollars per MWh. The capacity channel in PJM, by contrast, runs to billions of dollars per auction (Section~\ref{sec:intro}). Such regional costs fall outside the basis, which nets out movements common to the local price and its benchmark, and rules on capacity aim to keep them with the new load: AEP Ohio's 2025 tariff requires new data centers above 25 MW to pay for at least 85 percent of their contracted capacity for up to 12 years \citep{POWER2025}, and the market monitor has proposed a dedicated auction for data-center capacity \citep{TheHill2026}.
+
+\paragraph{Network position shapes the direction of the local change.} Beside the Susquehanna station, where the local nodes traded at deep discounts to the PPL zone, the start of a 50 MW behind-the-meter load coincided with shallower discounts and a 37 to 83 percent decline in residual basis variation, depending on the measure. That is the pattern the framework predicts when load absorbs output the network cannot export. The station has also been the test case for co-location rules: FERC rejected an increase in its co-located load from 300 to 480 MW in November 2024 \citep{FERC2024Susquehanna} and in December 2025 directed PJM to create transmission-service options for loads co-located with generation \citep{FERC2025Colocation}; Texas Senate Bill 6 sets a pre-approval process for co-location \citep{TexasSB6}. In ERCOT's South zone the change ran the other way, in hours when the zone fell below the hub; because South-zone load pays the zone price, that is risk borne by loads, lowering a hub-hedged load's net cost but making it harder to predict. Siting large loads where generation is export-constrained may therefore reduce local price risk rather than add to it, which supports co-location rules that are clear rather than restrictive.
+
+\paragraph{Regulators should watch the tails and use flexibility.} Because the changes appear in the distribution of the basis rather than its average, monitoring should track how often and how far local prices depart from their benchmark, not only mean prices. Flexibility acts on exactly those hours. Riot reported curtailing 11,717 MWh in July 2022 alone \citep{RiotCurtailment2022}. Senate Bill 6 extends that behavior to new data centers, requiring loads of 75 MW or more that interconnect after 2025 to accept curtailment during firm load shed and creating a voluntary demand-response program for them \citep{TexasSB6}. Curtailment for 0.25 to 1 percent of maximum uptime could let the 22 largest U.S. balancing authorities add 76 to 126 GW of new load without expanding generation \citep{NorrisEtAl2025}. These rules point the right way: they keep costs with the new load, use its flexibility, and give co-location a defined path rather than discouraging large loads.
+
+% ===========================================================================
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{Identification.} The paper documents how the basis behaved around these dates, not what the facilities did to it. Each comparison is a single local--benchmark series observed before and after one date, with no untreated pricing node, so a break cannot be separated from anything else in the market that changed at the same time. The seven comparisons are not independent: the four Massena nodes share an event and a benchmark, as do the two PJM nodes, and the opposite ERCOT and PJM signs have not been tested for equality.
+
+\paragraph{Timing and load.} No facility load is observed. The event dates are monthly conventions: Massena's precedes Coinmint's announced start by five weeks, and each facility ramped up over months, with Coinmint planning investment over the following 18 months, Northern Data targeting 1 GW at Rockdale by the end of 2020, and Nautilus reaching 50 MW two months after first mining \citep{Coinmint2018,NorthernData2020,TeraWulf2024}. Other events at the sites fall inside the windows; in particular, Talen sold the Susquehanna data-center campus, including the land Nautilus leases, to Amazon in March 2024, within the PJM post-period \citep{Talen2024,TeraWulf2024}.
+
+\paragraph{Electrical mapping.} \path{LZ_SOUTH} is a load-weighted average over the whole South zone, which contains Rockdale; it is not the price at the facility's bus. The PJM nodes were selected by a name screen of PJM pricing-node metadata, and their electrical relationship to Nautilus, which draws power behind the Susquehanna station's meter rather than from the grid, has not been verified. The basis combines energy, congestion, and loss components, which are not separated.
+
+\paragraph{Controls.} Henry Hub is a national benchmark, not the delivered fuel cost of local generators. Hashprice measures network revenue, not facility utilization, and can itself respond to energy costs, so lagging it does not make it exogenous. Temperature comes from one station per case, and PJM weather coverage falls from 98.9 percent of hours before the event to 85.3 percent after, so the controlled PJM sample drops hours that may not be missing at random.
+
+\paragraph{Measurement and inference.} The fitted-moment break and the arithmetic change answer different questions, a conditional change at the event date in a log model versus a whole-period comparison, and they diverge for ERCOT. The directional log regressions are sensitive to days with a zero directional moment (up to 27 percent of days for ERCOT's above-mean moment), and several of their signs differ from the arithmetic results (ERCOT's above-mean log coefficient is $-8.36$ although its arithmetic above-mean moment rose 13.5 percent); alternative offsets and two-part models were not estimated. Bootstrap intervals hold the first-stage fit fixed. The false-discovery-rate adjustment covers only immediate breaks; trend, hashprice, placebo, and robustness results are unadjusted. The window, date, and placebo checks apply to the mean basis only, no comparable checks were run for the moment outcomes, and no joint test of pre-event leads was run.
+
+\paragraph{Generalization.} Mining loads differ from AI data centers in utilization, flexibility, and contract structure, so the estimates are not effect sizes that transfer to data centers.
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Data-center growth raises a question of cost allocation, not a case against building. On the local price channel, three large mining loads show no shift in the mean basis that survives adjustment, but a change in its distribution whose direction depends on where the load connects: variation rose in ERCOT's South zone, and the deep discounts beside the Susquehanna station became shallower. The next step is to apply the same measures to AI-era campuses as they accumulate operating history, using other pricing nodes in the same zones as controls in a staggered difference-in-differences design \citep{CallawaySantanna2021,SunAbraham2021} and metered facility load.
+
+\begin{spacing}{1}
+\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{spacing}
+
+% ===========================================================================
+\appendix
+
+\section{Replication}
+\label{app:repl}
+Code, the run manifest for analysis run \texttt{20260929T030053973839Z}, and the data pulls are at \RepoLink{} (commit \RepoCommit).
+
+\end{document}
