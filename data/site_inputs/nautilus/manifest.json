@@ -1,0 +1,32 @@
+{
+  "identity": {
+    "site": {
+      "key": "nautilus",
+      "name": "Nautilus/Susquehanna mining-phase pilot",
+      "iso": "PJM",
+      "timezone": "America/New_York",
+      "start": "2020-02-01",
+      "event": "2023-02-01",
+      "end": "2026-02-01",
+      "benchmark": "PPL",
+      "nodes": [],
+      "noaa_station": "72513014777",
+      "noaa_name": "Wilkes-Barre/Scranton International Airport",
+      "dataset": "pjm_lmp_real_time_hourly",
+      "interval_minutes": 60,
+      "ai_tier": "C",
+      "date_status": "legacy nominal date; operational ramp not verified",
+      "mapping_status": "name-screened candidate pnodes; connection not verified",
+      "alternatives": [
+        "2023-04-01"
+      ]
+    },
+    "source": "pjm_lmp_real_time_hourly",
+    "manual_pjm_routes": [],
+    "input_format_version": 1,
+    "synthetic_test_only": false
+  },
+  "retrieved_utc": "2026-09-22 18:46:23.049243+00:00",
+  "synthetic_test_only": false,
+  "download_complete": true
+}

@@ -1,0 +1,15 @@
+{
+  "hour_utc": "datetime64[ns, UTC]",
+  "temperature_c": "Float64",
+  "dewpoint_c": "Float64",
+  "relative_humidity_pct": "Float64",
+  "wind_speed_ms": "Float64",
+  "precipitation_report_mm": "Float64",
+  "weather_observation_count": "Int64",
+  "temperature_f": "Float64",
+  "dewpoint_f": "Float64",
+  "hour_local": "datetime64[ns, America/New_York]",
+  "noaa_station": "object",
+  "noaa_station_name": "object",
+  "weather_source": "object"
+}

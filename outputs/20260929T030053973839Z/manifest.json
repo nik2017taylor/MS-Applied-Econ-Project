@@ -1,0 +1,31 @@
+{
+  "primary_specification": "hashprice_interaction",
+  "specifications": [
+    "weather_gas_original_sample",
+    "weather_only_common_sample",
+    "weather_gas_common_sample",
+    "btc_price_interaction",
+    "hashprice_interaction"
+  ],
+  "code_sha256": null,
+  "btc_source": {
+    "source": "downloaded_public_coinmetrics_csv",
+    "path": "~\data_center_study_data\\LMP_single_file\\bitcoin_controls_v1\\coinmetrics_btc_snapshot.csv",
+    "source_url": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv",
+    "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+    "downloaded_utc": "2026-09-29T02:58:48.620909+00:00",
+    "min_source_date": "2009-01-03",
+    "max_source_date": "2026-05-24",
+    "raw_rows": 6351,
+    "lag_calendar_days": 1,
+    "price_metric": "PriceUSD",
+    "hash_rate_unit": "TH/s",
+    "hashprice_formula": "(IssTotUSD + FeeTotNtv * PriceUSD) / (HashRate / 1000)",
+    "no_btc_imputation": true,
+    "point_in_time_publication_vintage": false
+  },
+  "inputs_read_only": true,
+  "results_are_new_estimates": true,
+  "conditional_not_causal": true,
+  "prior_pdf_status": "omitted-Bitcoin specification; not updated by this script"
+}

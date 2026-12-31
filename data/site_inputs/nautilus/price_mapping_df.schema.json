@@ -1,0 +1,14 @@
+{
+  "analysis_label": "object",
+  "source_location": "object",
+  "source_id": "int64",
+  "analysis_role": "object",
+  "selection_priority": "int64",
+  "metadata_zone_rank": "float64",
+  "metadata_name_rank": "float64",
+  "metadata_history_rank": "float64",
+  "metadata_type_rank": "float64",
+  "query_filter_column": "object",
+  "query_filter_value": "int64",
+  "mapping_status": "object"
+}

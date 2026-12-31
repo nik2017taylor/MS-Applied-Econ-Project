@@ -1,0 +1,36 @@
+{
+  "identity": {
+    "site": {
+      "key": "massena",
+      "name": "Massena computing/mining pilot",
+      "iso": "NYISO",
+      "timezone": "America/New_York",
+      "start": "2015-05-01",
+      "event": "2018-05-01",
+      "end": "2021-05-01",
+      "benchmark": "NORTH",
+      "nodes": [
+        "SITHE___MASSENA",
+        "ALCOA___DSASP",
+        "HQ_GEN_CEDARS",
+        "ST LAWRENCE____",
+        "ALCOA_RYNLDS___DRP"
+      ],
+      "noaa_station": "72622394725",
+      "noaa_name": "Massena International Airport",
+      "dataset": "nyiso_lmp_real_time_hourly",
+      "interval_minutes": 60,
+      "ai_tier": "C",
+      "date_status": "legacy nominal date; operational ramp not verified",
+      "mapping_status": "regional/nodal proxy, not a verified facility meter",
+      "alternatives": []
+    },
+    "source": "public",
+    "manual_pjm_routes": [],
+    "input_format_version": 1,
+    "synthetic_test_only": false
+  },
+  "retrieved_utc": "2026-09-22 16:54:13.724947+00:00",
+  "synthetic_test_only": false,
+  "download_complete": true
+}

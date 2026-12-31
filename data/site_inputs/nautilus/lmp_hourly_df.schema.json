@@ -1,0 +1,8 @@
+{
+  "hour_utc": "datetime64[ns, UTC]",
+  "lmp": "float64",
+  "interval_count": "int64",
+  "expected_intervals": "int64",
+  "complete_hour": "bool",
+  "location": "object"
+}

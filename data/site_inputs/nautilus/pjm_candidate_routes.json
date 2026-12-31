@@ -1,0 +1,44 @@
+[
+  {
+    "analysis_label":"PPL",
+    "source_location":"PPL",
+    "source_id":51299,
+    "analysis_role":"PPL zone benchmark",
+    "selection_priority":-1,
+    "metadata_zone_rank":null,
+    "metadata_name_rank":null,
+    "metadata_history_rank":null,
+    "metadata_type_rank":null,
+    "query_filter_column":"location_id",
+    "query_filter_value":51299,
+    "mapping_status":"name-screened candidate pnodes; connection not verified"
+  },
+  {
+    "analysis_label":"SUSQUEHANNA_PNODE_1",
+    "source_location":"SUSQUEHA24 KV   UNIT01",
+    "source_id":50654,
+    "analysis_role":"Susquehanna-area pnode candidate",
+    "selection_priority":0,
+    "metadata_zone_rank":0.0,
+    "metadata_name_rank":2.0,
+    "metadata_history_rank":0.0,
+    "metadata_type_rank":0.0,
+    "query_filter_column":"location_id",
+    "query_filter_value":50654,
+    "mapping_status":"name-screened candidate pnodes; connection not verified"
+  },
+  {
+    "analysis_label":"SUSQUEHANNA_PNODE_2",
+    "source_location":"SUSQUEHA24 KV   UNIT02",
+    "source_id":50655,
+    "analysis_role":"Susquehanna-area pnode candidate",
+    "selection_priority":1,
+    "metadata_zone_rank":0.0,
+    "metadata_name_rank":2.0,
+    "metadata_history_rank":0.0,
+    "metadata_type_rank":0.0,
+    "query_filter_column":"location_id",
+    "query_filter_value":50655,
+    "mapping_status":"name-screened candidate pnodes; connection not verified"
+  }
+]

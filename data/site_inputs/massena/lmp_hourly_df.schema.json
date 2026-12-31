@@ -1,0 +1,15 @@
+{
+  "hour_utc": "datetime64[ns, UTC]",
+  "hour_local": "datetime64[ns, America/New_York]",
+  "location": "string",
+  "location_type": "object",
+  "ptid": "int64",
+  "market": "object",
+  "lmp": "float64",
+  "energy": "float64",
+  "congestion": "float64",
+  "loss": "float64",
+  "complete_hour": "bool",
+  "interval_count": "int64",
+  "expected_intervals": "int64"
+}

@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "site": {
+      "key": "rockdale",
+      "name": "Whinstone/Rockdale mining pilot",
+      "iso": "ERCOT",
+      "timezone": "America/Chicago",
+      "start": "2017-05-01",
+      "event": "2020-05-01",
+      "end": "2023-05-01",
+      "benchmark": "HB_SOUTH",
+      "nodes": [
+        "LZ_SOUTH"
+      ],
+      "noaa_station": "72103400351",
+      "noaa_name": "Cameron Municipal Airport",
+      "dataset": "ercot_public_rtm_spp",
+      "interval_minutes": 15,
+      "ai_tier": "C",
+      "date_status": "legacy nominal date; operational ramp not verified",
+      "mapping_status": "legacy SOUTH zone minus SOUTH hub; Rockdale electrical mapping unverified",
+      "alternatives": [
+        "2021-05-26"
+      ]
+    },
+    "source": "ercot_public_rtm_spp",
+    "manual_pjm_routes": [],
+    "input_format_version": 1,
+    "synthetic_test_only": false
+  },
+  "retrieved_utc": "2026-09-22 17:08:54.130380+00:00",
+  "synthetic_test_only": false,
+  "download_complete": true
+}
